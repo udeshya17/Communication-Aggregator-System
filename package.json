@@ -1,0 +1,16 @@
+{
+  "name": "communication-aggregator-system",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "services/task-router",
+    "services/delivery",
+    "services/logger"
+  ],
+  "scripts": {},
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
+
+
