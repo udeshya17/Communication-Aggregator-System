@@ -1,0 +1,291 @@
+{
+	"info": {
+		"_postman_id": "b7f8b29f-092f-4256-a0c9-6d33052d9437",
+		"name": "Communication Aggregator System",
+		"description": "Postman collection for Task Router, Delivery, and Logging services.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27048558"
+	},
+	"item": [
+		{
+			"name": "Task Router Service",
+			"item": [
+				{
+					"name": "Health - Task Router",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{task_router_base_url}}/health",
+							"host": [
+								"{{task_router_base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Message",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"channel\": \"email\",\n  \"to\": \"test@example.com\",\n  \"body\": \"Hello from aggregator\",\n  \"metadata\": {\n    \"source\": \"postman-demo\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{task_router_base_url}}/messages",
+							"host": [
+								"{{task_router_base_url}}"
+							],
+							"path": [
+								"messages"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Create Message",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"id\": \"11111111-2222-3333-4444-555555555555\",\n    \"channel\": \"email\",\n    \"to\": \"test@example.com\",\n    \"body\": \"Hello from aggregator\",\n    \"metadata\": {\n      \"source\": \"test-demo\"\n    }\n  }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3000/messages",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"messages"
+									]
+								}
+							},
+							"status": "Accepted",
+							"code": 202,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "119"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"77-XPNZbQCQn1SbNoCpS4xCNE6NWpA\""
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 27 Nov 2025 09:03:23 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"messageId\": \"11111111-2222-3333-4444-555555555555\",\n    \"traceId\": \"e9f4b2ca-6190-437a-8cf4-17913672f658\",\n    \"status\": \"queued\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Delivery Service",
+			"item": [
+				{
+					"name": "Health - Delivery",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{delivery_base_url}}/health",
+							"host": [
+								"{{delivery_base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Delivery by MessageId",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{delivery_base_url}}/deliveries/:messageId",
+							"host": [
+								"{{delivery_base_url}}"
+							],
+							"path": [
+								"deliveries",
+								":messageId"
+							],
+							"variable": [
+								{
+									"key": "messageId",
+									"value": "123e4567-e89b-12d3-a456-426614174000",
+									"description": "The messageId returned by Task Router when queuing a message."
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Get Delivery by MessageId",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/deliveries/11111111-2222-3333-4444-555555555555",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"deliveries",
+										"11111111-2222-3333-4444-555555555555"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "327"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"147-L4e7ww4C0s5Rqht+4KyJ/DZExf0\""
+								},
+								{
+									"key": "Date",
+									"value": "Thu, 27 Nov 2025 09:04:03 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"_id\": \"692813d42fa46b591db3d4ff\",\n    \"messageId\": \"11111111-2222-3333-4444-555555555555\",\n    \"__v\": 0,\n    \"attempts\": 1,\n    \"body\": \"Hello from aggregator\",\n    \"channel\": \"email\",\n    \"createdAt\": \"2025-11-27T09:03:15.701Z\",\n    \"status\": \"DELIVERED\",\n    \"to\": \"test@example.com\",\n    \"traceId\": \"e9f4b2ca-6190-437a-8cf4-17913672f658\",\n    \"updatedAt\": \"2025-11-27T09:03:15.701Z\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Logging Service",
+			"item": [
+				{
+					"name": "Health - Logger",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{logger_base_url}}/health",
+							"host": [
+								"{{logger_base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ingest Log",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"timestamp\": \"2025-11-26T00:00:00Z\",\n  \"service\": \"manual-test\",\n  \"level\": \"INFO\",\n  \"traceId\": \"trace-123\",\n  \"spanId\": \"span-123\",\n  \"message\": \"Test log entry from Postman\",\n  \"meta\": {\n    \"example\": true\n  }\n}"
+						},
+						"url": {
+							"raw": "{{logger_base_url}}/logs",
+							"host": [
+								"{{logger_base_url}}"
+							],
+							"path": [
+								"logs"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "task_router_base_url",
+			"value": "http://localhost:3000"
+		},
+		{
+			"key": "delivery_base_url",
+			"value": "http://localhost:3001"
+		},
+		{
+			"key": "logger_base_url",
+			"value": "http://localhost:3002"
+		}
+	]
+}
