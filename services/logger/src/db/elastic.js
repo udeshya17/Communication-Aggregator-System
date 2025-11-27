@@ -23,7 +23,7 @@ async function indexLog(logEntry) {
     meta: logEntry.meta || {},
   };
 
-  // console.log('LOG:', JSON.stringify(body));
+  console.log('LOG:', JSON.stringify(body));
 
   const es = getClient();
 
